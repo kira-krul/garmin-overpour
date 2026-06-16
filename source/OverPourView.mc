@@ -161,7 +161,7 @@ class OverPourView extends WatchUi.View {
             width / 2,
             height / 2 + 10,
             Graphics.FONT_LARGE,
-            _fmtTime(app.drawdownElapsed),
+            _fmtTime(app.drawdownStartOffset + app.drawdownElapsed),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
 

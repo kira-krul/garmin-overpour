@@ -295,6 +295,7 @@ class OverPourDelegate extends WatchUi.BehaviorDelegate {
         var app = getApp();
         app.state = STATE_DRAWDOWN;
         app.drawdownElapsed = 0;
+        app.drawdownStartOffset = app.totalBrewElapsed;
         strongVibrate();
         startBacklight();
         WatchUi.requestUpdate();

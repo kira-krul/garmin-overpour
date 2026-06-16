@@ -371,6 +371,7 @@ class OverPourApp extends Application.AppBase {
     var brewElapsed;
     var totalBrewElapsed;
     var drawdownElapsed;
+    var drawdownStartOffset;
     var weightHistory;
     var acaiaHandler;
     var scaleMode;
@@ -389,6 +390,7 @@ class OverPourApp extends Application.AppBase {
         brewElapsed = 0;
         totalBrewElapsed = 0;
         drawdownElapsed = 0;
+        drawdownStartOffset = 0;
         weightHistory = [];
         acaiaHandler = null;
         scaleMode = SCALE_DISCONNECTED;
@@ -416,6 +418,7 @@ class OverPourApp extends Application.AppBase {
         brewElapsed = 0;
         totalBrewElapsed = 0;
         drawdownElapsed = 0;
+        drawdownStartOffset = 0;
         weightHistory = [];
         acaiaHandler = new AcaiaBleHandler(self);
         // Defer start by one tick — gives BleDelegate.initialize() time to settle
@@ -435,6 +438,7 @@ class OverPourApp extends Application.AppBase {
             s[:brewElapsed] = brewElapsed;
             s[:totalBrewElapsed] = totalBrewElapsed;
             s[:drawdownElapsed] = drawdownElapsed;
+            s[:drawdownStartOffset] = drawdownStartOffset;
             s[:brewStep] = brewStep;
         }
         if (acaiaHandler != null) { acaiaHandler.stop(); }
