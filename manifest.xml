@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application entry="OverPourApp" id="3822A9CA-6BCD-4D2B-BC30-7CF6572E77CD" launcherIcon="@Drawables.LauncherIcon" minSdkVersion="3.2.0" name="@Strings.AppName" type="watch-app" version="1.0.0">
+        <iq:permissions>
+            <iq:uses-permission id="BluetoothLowEnergy"/>
+        </iq:permissions>
+        <iq:products>
+            <iq:product id="fenix7s"/>
+            <iq:product id="fenix7spro"/>
+        </iq:products>
+        <iq:languages/>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

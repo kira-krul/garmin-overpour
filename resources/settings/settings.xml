@@ -1,0 +1,86 @@
+<resources>
+    <properties>
+        <!-- Active recipe index (0 = preset 1, 1 = preset 2, 2 = preset 3, 3 = custom) -->
+        <property id="activeRecipe" type="number">0</property>
+
+        <!-- Preset 1: Kasuya 10 pour (30g every 5s, first wait 30s, then 15s, 300g total) -->
+        <property id="recipe1Name" type="string">Kasuya 10 pour</property>
+        <property id="recipe1Steps" type="string">P 30g 5s. W 30s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s</property>
+
+        <!-- Preset 2: Tetsu Kasuya 4:6 (30g bloom, 270g total) -->
+        <property id="recipe2Name" type="string">Kasuya 4:6</property>
+        <property id="recipe2Steps" type="string">P 30g 10s. W 40s. P 60g 10s. W 40s. P 60g 10s. W 40s. P 60g 10s. W 30s</property>
+
+        <!-- Preset 3: Standard 1:15 ratio -->
+        <property id="recipe3Name" type="string">Standard 1:15</property>
+        <property id="recipe3Steps" type="string">P 30g 15s. W 30s. P 120g 20s. W 30s. P 120g 20s. W 45s</property>
+
+        <!-- Custom recipe — user-defined string -->
+        <property id="customRecipeName" type="string">Custom</property>
+        <property id="customRecipeSteps" type="string">P 30g 10s. W 30s. P 120g 20s. W 30s. P 120g 20s</property>
+    </properties>
+
+    <strings>
+        <string id="activeRecipeTitle">Active Recipe</string>
+        <string id="activeRecipePrompt">Choose the recipe to brew</string>
+        <string id="recipe1NameTitle">Recipe 1 Name</string>
+        <string id="recipe1StepsTitle">Recipe 1 Steps</string>
+        <string id="recipe2NameTitle">Recipe 2 Name</string>
+        <string id="recipe2StepsTitle">Recipe 2 Steps</string>
+        <string id="recipe3NameTitle">Recipe 3 Name</string>
+        <string id="recipe3StepsTitle">Recipe 3 Steps</string>
+        <string id="customRecipeNameTitle">Custom Recipe Name</string>
+        <string id="customRecipeStepsTitle">Custom Recipe Steps</string>
+
+        <!-- List entries for active recipe picker -->
+        <string id="recipe1Label">Kasuya 4:6</string>
+        <string id="recipe2Label">Standard 1:15</string>
+        <string id="recipe3Label">Slow Drip 300g</string>
+        <string id="customLabel">Custom</string>
+
+    </strings>
+
+    <settings>
+        <setting propertyKey="@Properties.activeRecipe" title="@Strings.activeRecipeTitle" prompt="@Strings.activeRecipePrompt">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.recipe1Label</listEntry>
+                <listEntry value="1">@Strings.recipe2Label</listEntry>
+                <listEntry value="2">@Strings.recipe3Label</listEntry>
+                <listEntry value="3">@Strings.customLabel</listEntry>
+            </settingConfig>
+        </setting>
+
+        <!-- Recipe 1 -->
+        <setting propertyKey="@Properties.recipe1Name" title="@Strings.recipe1NameTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+        <setting propertyKey="@Properties.recipe1Steps" title="@Strings.recipe1StepsTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+
+        <!-- Recipe 2 -->
+        <setting propertyKey="@Properties.recipe2Name" title="@Strings.recipe2NameTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+        <setting propertyKey="@Properties.recipe2Steps" title="@Strings.recipe2StepsTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+
+        <!-- Recipe 3 -->
+        <setting propertyKey="@Properties.recipe3Name" title="@Strings.recipe3NameTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+        <setting propertyKey="@Properties.recipe3Steps" title="@Strings.recipe3StepsTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+
+        <!-- Custom recipe -->
+        <setting propertyKey="@Properties.customRecipeName" title="@Strings.customRecipeNameTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+        <setting propertyKey="@Properties.customRecipeSteps" title="@Strings.customRecipeStepsTitle">
+            <settingConfig type="alphaNumeric" required="true"/>
+        </setting>
+
+    </settings>
+</resources>
