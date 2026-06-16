@@ -387,7 +387,7 @@ class OverPourView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        var amountLine = _fmt1(currentWeight) + "g • " + target + "g";
+        var amountLine = _fmt1(currentWeight) + "g • " + target.toLong() + "g";
         dc.drawText(
             width / 2,
             height / 2 - 15,
@@ -440,7 +440,7 @@ class OverPourView extends WatchUi.View {
                 nextDur = nextStep.duration.toLong();
             }
 
-            var waitLine = _fmt1(total) + "g • " + nextAmount + "g/" + nextDur + "s";
+            var waitLine = _fmt1(total) + "g • " + nextAmount.toLong() + "g/" + nextDur + "s";
             dc.drawText(
                 width / 2,
                 height / 2 - 15,
