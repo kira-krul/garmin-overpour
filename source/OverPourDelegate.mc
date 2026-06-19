@@ -223,7 +223,7 @@ class OverPourDelegate extends WatchUi.BehaviorDelegate {
     function checkPrepAlert(app) {
         if (app.brewStep == null) { return; }
         var rem = app.brewStep.duration - app.brewElapsed;
-        var nextStep = findNextStep(app, app.brewStep);
+        var nextStep = app.recipes[app.selectedRecipeIndex].findNextStep(app.brewStep);
         if (nextStep == null || !nextStep.isPour()) { return; }
         if (prepCount < 1 && rem <= 3.0 && rem > 2.9) {
             lightVibrate(); prepCount = 1;
@@ -232,18 +232,6 @@ class OverPourDelegate extends WatchUi.BehaviorDelegate {
         } else if (prepCount < 3 && rem <= 1.0 && rem > 0.9) {
             lightVibrate(); prepCount = 3;
         }
-    }
-
-    function findNextStep(app, current) {
-        if (current == null || app.recipes == null || app.selectedRecipeIndex == null) { return null; }
-        var recipe = app.recipes[app.selectedRecipeIndex];
-        for (var i = 0; i < recipe.steps.size(); i++) {
-            if (recipe.steps[i] == current) {
-                if (i + 1 < recipe.steps.size()) { return recipe.steps[i + 1]; }
-                return null;
-            }
-        }
-        return null;
     }
 
     function advanceStep() {
@@ -314,19 +302,6 @@ class OverPourDelegate extends WatchUi.BehaviorDelegate {
     function lightVibrate() {
         if (Attention has :vibrate) {
             Attention.vibrate([
-                new Attention.VibeProfile(25, 100),
-                new Attention.VibeProfile(0, 100)
-            ]);
-        }
-    }
-
-    function lightVibrate3() {
-        if (Attention has :vibrate) {
-            Attention.vibrate([
-                new Attention.VibeProfile(25, 100),
-                new Attention.VibeProfile(0, 300),
-                new Attention.VibeProfile(25, 100),
-                new Attention.VibeProfile(0, 300),
                 new Attention.VibeProfile(25, 100),
                 new Attention.VibeProfile(0, 100)
             ]);

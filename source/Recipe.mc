@@ -213,4 +213,28 @@ class Recipe {
         }
         return s;
     }
+
+    function cumulativeWeightBefore(step) {
+        var total = 0;
+        for (var i = 0; i < steps.size(); i++) {
+            if (steps[i] == step) {
+                break;
+            }
+            if (steps[i].isPour() && steps[i].amount != null) {
+                total += steps[i].amount;
+            }
+        }
+        return total;
+    }
+
+    function findNextStep(current) {
+        if (current == null) { return null; }
+        for (var i = 0; i < steps.size(); i++) {
+            if (steps[i] == current) {
+                if (i + 1 < steps.size()) { return steps[i + 1]; }
+                return null;
+            }
+        }
+        return null;
+    }
 }

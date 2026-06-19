@@ -85,14 +85,6 @@ class OverPourView extends WatchUi.View {
                 app.bleDebug,
                 Graphics.TEXT_JUSTIFY_CENTER
             );
-            // dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_BLACK);
-            // dc.drawText(
-            //     width / 2,
-            //     height / 2 + 55,
-            //     Graphics.FONT_XTINY,
-            //     "step=" + app.bleStep,
-            //     Graphics.TEXT_JUSTIFY_CENTER
-            // );
         }
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
@@ -134,14 +126,6 @@ class OverPourView extends WatchUi.View {
                 app.bleDebug,
                 Graphics.TEXT_JUSTIFY_CENTER
             );
-            // dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_BLACK);
-            // dc.drawText(
-            //     width / 2,
-            //     height / 2 + 55,
-            //     Graphics.FONT_XTINY,
-            //     "step=" + app.bleStep,
-            //     Graphics.TEXT_JUSTIFY_CENTER
-            // );
         }
     }
 
@@ -335,6 +319,7 @@ class OverPourView extends WatchUi.View {
 
     function drawBrewPour(dc, width, height, step, elapsed, remaining, timeProgress) {
         var app = getApp();
+        var recipe = app.recipes[app.selectedRecipeIndex];
         var amount = 0;
         if (step.amount != null) {
             amount = step.amount;
@@ -344,7 +329,7 @@ class OverPourView extends WatchUi.View {
             rate = (amount * 1.0) / step.duration;
         }
 
-        var cumulativeAtStart = getCumulativeWeight(step);
+        var cumulativeAtStart = recipe.cumulativeWeightBefore(step);
         var target = cumulativeAtStart + amount;
 
         // Use scale weight if connected, otherwise estimated
@@ -408,14 +393,15 @@ class OverPourView extends WatchUi.View {
 
     function drawBrewWait(dc, width, height, step, elapsed, remaining, timeProgress) {
         var app = getApp();
-        var nextStep = getNextStep(step);
+        var recipe = app.recipes[app.selectedRecipeIndex];
+        var nextStep = recipe.findNextStep(step);
 
         // Use scale weight if connected, otherwise estimated
         var total;
         if (app.scaleMode == SCALE_CONNECTED) {
             total = app.scaleWeight;
         } else {
-            total = getCumulativeWeight(step);
+            total = recipe.cumulativeWeightBefore(step);
         }
 
         var waitBg = Graphics.createColor(255, 170, 255, 170);
@@ -532,35 +518,6 @@ class OverPourView extends WatchUi.View {
         var s = whole.toLong() + "." + frac.toLong();
         if (neg) { s = "-" + s; }
         return s;
-    }
-
-    function getCumulativeWeight(step) {
-        var app = getApp();
-        var recipe = app.recipes[app.selectedRecipeIndex];
-        var total = 0;
-        for (var i = 0; i < recipe.steps.size(); i++) {
-            if (recipe.steps[i] == step) {
-                break;
-            }
-            if (recipe.steps[i].isPour() && recipe.steps[i].amount != null) {
-                total += recipe.steps[i].amount;
-            }
-        }
-        return total;
-    }
-
-    function getNextStep(step) {
-        var app = getApp();
-        var recipe = app.recipes[app.selectedRecipeIndex];
-        for (var i = 0; i < recipe.steps.size(); i++) {
-            if (recipe.steps[i] == step) {
-                if (i + 1 < recipe.steps.size()) {
-                    return recipe.steps[i + 1];
-                }
-                break;
-            }
-        }
-        return null;
     }
 
     function onHide() {
