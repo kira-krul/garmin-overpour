@@ -103,6 +103,13 @@ class OverPourDelegate extends WatchUi.BehaviorDelegate {
             showRecipeMenu();
             return true;
         }
+        if (keyEvent.getKey() == WatchUi.KEY_DOWN) {
+            var app = getApp();
+            if (app.state == STATE_IDLE) {
+                app.connectScale();
+                return true;
+            }
+        }
         return false;
     }
 

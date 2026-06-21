@@ -59,8 +59,8 @@ class OverPourView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.drawText(
             width / 2,
-            height / 2 - 30,
-            Graphics.FONT_LARGE,
+            height / 2 - 45,
+            Graphics.FONT_MEDIUM,
             recipe.name,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
@@ -69,10 +69,48 @@ class OverPourView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
             dc.drawText(
                 width / 2,
-                height / 2 - 5,
+                height / 2 + 25,
                 Graphics.FONT_SMALL,
                 "Scale connected: " + _fmt1(app.scaleWeight) + "g",
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
+            );
+        }
+
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+        dc.drawText(
+            15,
+            height / 2,
+            Graphics.FONT_XTINY,
+            "Recipe",
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
+        );
+
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+        dc.drawText(
+            width - 25,
+            50,
+            Graphics.FONT_XTINY,
+            WatchUi.loadResource(Rez.Strings.StartBrew),
+            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
+        );
+
+        if (app.scaleMode == SCALE_CONNECTED) {
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+            dc.drawText(
+                30,
+                height - 55,
+                Graphics.FONT_XTINY,
+                "Connected",
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
+            );
+        } else {
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+            dc.drawText(
+                30,
+                height - 55,
+                Graphics.FONT_XTINY,
+                WatchUi.loadResource(Rez.Strings.ConnectScale),
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
             );
         }
 
@@ -80,21 +118,12 @@ class OverPourView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
             dc.drawText(
                 width / 2,
-                height / 2 + 35,
+                height / 2 + 40,
                 Graphics.FONT_XTINY,
                 app.bleDebug,
                 Graphics.TEXT_JUSTIFY_CENTER
             );
         }
-
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
-        dc.drawText(
-            width / 2,
-            height / 2 + 15,
-            Graphics.FONT_TINY,
-            WatchUi.loadResource(Rez.Strings.StartBrew),
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
-        );
     }
 
     function drawIdleNoRecipe(dc, width, height) {
@@ -110,6 +139,24 @@ class OverPourView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
         dc.drawText(
+            15,
+            height / 2,
+            Graphics.FONT_XTINY,
+            "Recipe",
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
+        );
+
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+        dc.drawText(
+            width - 25,
+            50,
+            Graphics.FONT_XTINY,
+            WatchUi.loadResource(Rez.Strings.StartBrew),
+            Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
+        );
+
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
+        dc.drawText(
             width / 2,
             height / 2 + 10,
             Graphics.FONT_TINY,
@@ -121,7 +168,7 @@ class OverPourView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_BLACK);
             dc.drawText(
                 width / 2,
-                height / 2 + 35,
+                height / 2 + 40,
                 Graphics.FONT_XTINY,
                 app.bleDebug,
                 Graphics.TEXT_JUSTIFY_CENTER
@@ -183,11 +230,11 @@ class OverPourView extends WatchUi.View {
     function drawDone(dc, width, height) {
         var app = getApp();
         var recipe = app.recipes[app.selectedRecipeIndex];
-        var maxWeight = recipe.getTotalWeight();
+        var maxWeight = app.scaleMode == SCALE_CONNECTED ? app.peakWeight : recipe.getTotalWeight();
 
         var plotW = 150;
-        var plotH = 90;
-        var padTop = 10;
+        var plotH = 80;
+        var padTop = 5;
         var padLeft = 30;
         var padRight = 20;
         var padBottom = 25;
@@ -200,7 +247,7 @@ class OverPourView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.drawText(
             width / 2,
-            originY - 40,
+            originY - 50,
             Graphics.FONT_LARGE,
             WatchUi.loadResource(Rez.Strings.BrewComplete),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
@@ -211,7 +258,7 @@ class OverPourView extends WatchUi.View {
             width / 2,
             originY - 20,
             Graphics.FONT_SMALL,
-            _fmtTime(app.totalBrewElapsed),
+            _fmtTime(app.totalBrewElapsed + app.drawdownElapsed),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
@@ -254,21 +301,21 @@ class OverPourView extends WatchUi.View {
         );
         dc.drawText(
             ox - 4,
-            oy + plotH,
+            oy + plotH - 15,
             Graphics.FONT_XTINY,
             "0g",
             Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
         );
         dc.drawText(
-            ox,
-            oy + plotH + 14,
+            ox + 12,
+            oy + plotH + 4,
             Graphics.FONT_XTINY,
             _fmtTime(0),
             Graphics.TEXT_JUSTIFY_CENTER
         );
         dc.drawText(
-            ox + plotW,
-            oy + plotH + 14,
+            ox + plotW - 23,
+            oy + plotH + 4,
             Graphics.FONT_XTINY,
             _fmtTime(totalTime),
             Graphics.TEXT_JUSTIFY_CENTER

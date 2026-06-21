@@ -46,6 +46,7 @@ class OverPourApp extends Application.AppBase {
     var drawdownElapsed;
     var drawdownStartOffset;
     var weightHistory;
+    var peakWeight;
     var acaiaHandler;
     var scaleMode;
     var scaleWeight;
@@ -65,6 +66,7 @@ class OverPourApp extends Application.AppBase {
         drawdownElapsed = 0;
         drawdownStartOffset = 0;
         weightHistory = [];
+        peakWeight = 0;
         acaiaHandler = null;
         scaleMode = SCALE_DISCONNECTED;
         scaleWeight = 0;
@@ -84,8 +86,8 @@ class OverPourApp extends Application.AppBase {
         state = STATE_IDLE;
         scaleMode = SCALE_DISCONNECTED;
         scaleWeight = 0;
-        bleDebug = "starting";
-        bleStep = 1;
+        bleDebug = "";
+        bleStep = 0;
         countdownSeconds = 3;
         brewStep = null;
         brewElapsed = 0;
@@ -94,13 +96,6 @@ class OverPourApp extends Application.AppBase {
         drawdownStartOffset = 0;
         weightHistory = [];
         acaiaHandler = new AcaiaBleHandler(self);
-        // Defer start by one tick — gives BleDelegate.initialize() time to settle
-        var t = new Timer.Timer();
-        t.start(method(:_kickoff), 100, false);
-    }
-
-    function _kickoff() as Void {
-        if (acaiaHandler != null) { acaiaHandler.start(); }
     }
 
     function onStop(s) {
@@ -138,6 +133,12 @@ class OverPourApp extends Application.AppBase {
     function _reconnectTick() as Void {
         if (state == STATE_IDLE && scaleMode != SCALE_CONNECTED) {
             if (acaiaHandler != null) { acaiaHandler.start(); }
+        }
+    }
+
+    function connectScale() {
+        if (acaiaHandler != null) {
+            acaiaHandler.start();
         }
     }
 
@@ -188,6 +189,9 @@ class OverPourApp extends Application.AppBase {
             }
         }
         weightHistory.add(weight);
+        if (weight > peakWeight) {
+            peakWeight = weight;
+        }
     }
 }
 

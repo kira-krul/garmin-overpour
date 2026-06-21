@@ -6,13 +6,23 @@ class Storage {
 
     function loadFromProperties() {
         var recipes = [];
-        var keys = ["1", "2", "3", "custom"];
-        for (var i = 0; i < keys.size(); i++) {
-            var key = keys[i];
-            var r = new Recipe(Properties.getValue("recipe" + key + "Name"));
-            r.parseSteps(Properties.getValue("recipe" + key + "Steps"));
-            recipes.add(r);
-        }
+
+        var r1 = new Recipe(Properties.getValue("recipe1Name"));
+        r1.parseSteps(Properties.getValue("recipe1Steps"));
+        recipes.add(r1);
+
+        var r2 = new Recipe(Properties.getValue("recipe2Name"));
+        r2.parseSteps(Properties.getValue("recipe2Steps"));
+        recipes.add(r2);
+
+        var r3 = new Recipe(Properties.getValue("recipe3Name"));
+        r3.parseSteps(Properties.getValue("recipe3Steps"));
+        recipes.add(r3);
+
+        var rc = new Recipe(Properties.getValue("customRecipeName"));
+        rc.parseSteps(Properties.getValue("customRecipeSteps"));
+        recipes.add(rc);
+
         return recipes;
     }
 

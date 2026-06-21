@@ -159,6 +159,7 @@
       "recipe1NameTitle" : "Recipe 1 Name",
       "AppName" : "Over Pour",
       "WaitLabel" : "Wait",
+      "ConnectScale" : "Connect scale",
       "recipe1Label" : "Kasuya 4:6",
       "activeRecipeTitle" : "Active Recipe",
       "recipe3NameTitle" : "Recipe 3 Name",
@@ -169,7 +170,7 @@
       "recipe2NameTitle" : "Recipe 2 Name",
       "recipe3StepsTitle" : "Recipe 3 Steps",
       "customLabel" : "Custom",
-      "StartBrew" : "Press SELECT to start brewing",
+      "StartBrew" : "Start",
       "PourLabel" : "Pour",
       "customRecipeStepsTitle" : "Custom Recipe Steps",
       "recipe2StepsTitle" : "Recipe 2 Steps"

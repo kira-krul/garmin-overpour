@@ -1,6 +1,6 @@
 <strings>
     <string id="AppName">Over Pour</string>
-    <string id="StartBrew">Press SELECT to start brewing</string>
+    <string id="StartBrew">Start</string>
     <string id="SelectRecipe">Select recipe</string>
     <string id="RecipeMenuTitle">Select Recipe</string>
     <string id="GetReady">Get ready</string>
@@ -8,4 +8,5 @@
     <string id="PourLabel">Pour</string>
     <string id="WaitLabel">Wait</string>
     <string id="BrewComplete">Brew complete!</string>
+    <string id="ConnectScale">Connect scale</string>
 </strings>
