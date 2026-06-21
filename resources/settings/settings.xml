@@ -7,13 +7,13 @@
         <property id="recipe1Name" type="string">Kasuya 10 pour</property>
         <property id="recipe1Steps" type="string">P 30g 5s. W 30s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s. W 15s. P 30g 5s</property>
 
-        <!-- Preset 2: Tetsu Kasuya 4:6 (30g bloom, 270g total) -->
+        <!-- Preset 2: Tetsu Kasuya 4:6 (120g bloom, 300g total, 45s intervals) -->
         <property id="recipe2Name" type="string">Kasuya 4:6</property>
-        <property id="recipe2Steps" type="string">P 30g 10s. W 40s. P 60g 10s. W 40s. P 60g 10s. W 40s. P 60g 10s. W 30s</property>
+        <property id="recipe2Steps" type="string">P 48g 9s. W 35s. P 60g 11s. W 35s. P 80g 15s. W 35s. P 80g 15s</property>
 
-        <!-- Preset 3: Standard 1:15 ratio -->
-        <property id="recipe3Name" type="string">Standard 1:15</property>
-        <property id="recipe3Steps" type="string">P 30g 15s. W 30s. P 120g 20s. W 30s. P 120g 20s. W 45s</property>
+        <!-- Preset 3: Standard 1:16 ratio -->
+        <property id="recipe3Name" type="string">Standard 1:16</property>
+        <property id="recipe3Steps" type="string">P 60g 5s. W 40s. P 120g 24s. W 56s. P 120g 24s</property>
 
         <!-- Custom recipe — user-defined string -->
         <property id="customRecipeName" type="string">Custom</property>
@@ -33,9 +33,9 @@
         <string id="customRecipeStepsTitle">Custom Recipe Steps</string>
 
         <!-- List entries for active recipe picker -->
-        <string id="recipe1Label">Kasuya 4:6</string>
-        <string id="recipe2Label">Standard 1:15</string>
-        <string id="recipe3Label">Slow Drip 300g</string>
+        <string id="recipe1Label">Kasuya 10 pour</string>
+        <string id="recipe2Label">Kasuya 4:6</string>
+        <string id="recipe3Label">Standard 1:16</string>
         <string id="customLabel">Custom</string>
 
     </strings>
