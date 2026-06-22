@@ -10,6 +10,8 @@ Brewing timer for pour-over coffee (v60, etc.). User defines recipes with pour/w
 
 **Visuals**: Fenix 7s (240×240 round MIP, muted color). Full-circle fill with progress ring. Pour = pale orange bg / dark red ring. Wait = pastel green bg / dark green ring. Text shows label, amounts, time remaining, rate.
 
+**Weight progress bar**: Bottom-up fill inside the circle, more saturated color than background. Pour = richer orange (`230,130,60`), Wait = richer green (`80,200,80`). White horizontal line marks the step target — current step's weight goal in pour view, next step's weight goal in wait view.
+
 ## Project structure
 
 ```

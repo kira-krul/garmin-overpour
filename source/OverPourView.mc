@@ -392,7 +392,22 @@ class OverPourView extends WatchUi.View {
         }
 
         var pourBg = Graphics.createColor(255, 255, 200, 130);
-        drawBrewBackground(dc, width, height, pourBg, timeProgress, Graphics.COLOR_DK_RED);
+        var pourFill = Graphics.createColor(255, 230, 130, 60);
+        var totalWeight = recipe.getTotalWeight();
+        if (totalWeight == null) { totalWeight = 0; }
+        var cw = currentWeight;
+        if (cw == null) { cw = 0; }
+        var weightProgress = 0;
+        if (totalWeight > 0) {
+            weightProgress = cw * 1.0 / totalWeight;
+            if (weightProgress > 1.0) { weightProgress = 1.0; }
+        }
+        var stepLineProgress = 0;
+        if (totalWeight > 0) {
+            stepLineProgress = target * 1.0 / totalWeight;
+            if (stepLineProgress > 1.0) { stepLineProgress = 1.0; }
+        }
+        drawBrewBackground(dc, width, height, pourBg, timeProgress, Graphics.COLOR_DK_RED, pourFill, weightProgress, stepLineProgress);
 
         // Yellow pour progress ring if scale connected
         if (app.scaleMode == SCALE_CONNECTED) {
@@ -452,7 +467,25 @@ class OverPourView extends WatchUi.View {
         }
 
         var waitBg = Graphics.createColor(255, 170, 255, 170);
-        drawBrewBackground(dc, width, height, waitBg, timeProgress, Graphics.COLOR_DK_GREEN);
+        var waitFill = Graphics.createColor(255, 80, 200, 80);
+        var totalWeight = recipe.getTotalWeight();
+        if (totalWeight == null) { totalWeight = 0; }
+        if (total == null) { total = 0; }
+        var weightProgress = 0;
+        if (totalWeight > 0) {
+            weightProgress = total * 1.0 / totalWeight;
+            if (weightProgress > 1.0) { weightProgress = 1.0; }
+        }
+        var nextLineProgress = 0;
+        if (nextStep != null && nextStep.isPour() && totalWeight > 0) {
+            var nextCumulative = recipe.cumulativeWeightBefore(nextStep);
+            var nextAmount = 0;
+            if (nextStep.amount != null) { nextAmount = nextStep.amount; }
+            var nextTarget = nextCumulative + nextAmount;
+            nextLineProgress = nextTarget * 1.0 / totalWeight;
+            if (nextLineProgress > 1.0) { nextLineProgress = 1.0; }
+        }
+        drawBrewBackground(dc, width, height, waitBg, timeProgress, Graphics.COLOR_DK_GREEN, waitFill, weightProgress, nextLineProgress);
 
         dc.setColor(Graphics.COLOR_BLACK, waitBg);
         dc.drawText(
@@ -503,7 +536,7 @@ class OverPourView extends WatchUi.View {
         );
     }
 
-    function drawBrewBackground(dc, width, height, bgColor, progress, barColor) {
+    function drawBrewBackground(dc, width, height, bgColor, progress, barColor, fillColor, weightProgress, lineProgress) {
         var cx = width / 2;
         var cy = height / 2;
         var radius = width / 2;
@@ -511,7 +544,32 @@ class OverPourView extends WatchUi.View {
         dc.setColor(bgColor, Graphics.COLOR_BLACK);
         dc.fillCircle(cx, cy, radius);
 
+        if (fillColor != null) {
+            drawWeightBar(dc, cx, cy, radius, fillColor, weightProgress, lineProgress);
+        }
+
         drawCircularProgress(dc, cx, cy, radius, progress, barColor);
+    }
+
+    function drawWeightBar(dc, cx, cy, radius, fillColor, weightProgress, lineProgress) {
+        var barBottom = cy + radius;
+        var barTop = cy - radius;
+        var barWidth = radius * 2;
+        var barLeft = cx - radius;
+
+        if (weightProgress > 0) {
+            var fillHeight = (weightProgress * (barBottom - barTop)).toNumber();
+            var fillTop = barBottom - fillHeight;
+            dc.setColor(fillColor, Graphics.COLOR_BLACK);
+            dc.fillRectangle(barLeft, fillTop, barWidth, fillHeight);
+        }
+
+        if (lineProgress > 0 && lineProgress <= 1.0) {
+            var lineY = (barBottom - (lineProgress * (barBottom - barTop)).toNumber());
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(2);
+            dc.drawLine(barLeft, lineY, cx + radius, lineY);
+        }
     }
 
     function drawCircularProgress(dc, cx, cy, radius, progress, color) {
@@ -537,7 +595,7 @@ class OverPourView extends WatchUi.View {
         var startAngle = 270;
         var endAngle = startAngle + (progress * 360);
 
-        dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(4);
         dc.drawArc(cx, cy, arcRadius, Graphics.ARC_CLOCKWISE, startAngle, endAngle);
     }
